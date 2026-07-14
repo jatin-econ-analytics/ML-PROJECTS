@@ -1,0 +1,1 @@
+{"class":"pyspark.ml.pipeline.PipelineModel","timestamp":1783980949103,"sparkVersion":"4.1.0","uid":"PipelineModel_7ae71235ba78","paramMap":{"stageUids":["LogisticRegression_51d54e95857f"],"language":"Python"},"defaultParamMap":{}}

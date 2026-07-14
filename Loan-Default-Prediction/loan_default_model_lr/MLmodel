@@ -1,0 +1,20 @@
+databricks_runtime: client.5.8
+flavors:
+  python_function:
+    data: sparkml
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.spark
+    python_version: 3.12.3
+  spark:
+    code: null
+    model_class: pyspark.ml.pipeline.PipelineModel
+    model_data: sparkml
+    pyspark_version: 4.1.0
+mlflow_version: 3.8.1
+model_id: null
+model_size_bytes: 5690
+model_uuid: 3ee7f853e4ee4d2b938fe6d99dac0159
+prompts: null
+utc_time_created: '2026-07-13 22:15:49.101211'
