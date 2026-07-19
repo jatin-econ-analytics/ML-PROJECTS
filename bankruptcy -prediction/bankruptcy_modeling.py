@@ -1,6 +1,6 @@
 # Databricks notebook source
 
-# DATA LOAD — Bankruptcy Prediction
+# DATA LOAD - Bankruptcy Prediction
 # File path from volume
 file_path = "/Volumes/fraud_databricks_ws/default/bankruptcy_data/data.csv"
 
@@ -14,7 +14,6 @@ print(f"Total rows: {df.count():,}")
 print(f"Total columns: {len(df.columns)}")
 display(df.limit(5))
 
-# COMMAND ----------
 
 
 # TARGET DISTRIBUTION CHECK
@@ -25,7 +24,6 @@ print(df.columns)
 # Target distribution
 display(df.groupBy('Bankrupt?').count())
 
-# COMMAND ----------
 
 # DATA CLEANING
 # PYSPARK STYLE — MISSING VALUES CHECK
@@ -41,7 +39,7 @@ print("Total rows:", total_rows)
 columns_with_missing = []
 missing_counts = []
 
-# 3.Loop runs for wvery column
+# 3.Loop runs for every column
 for col_name in df.columns:
     # Null count nikaalein
     null_count = df.filter(col(col_name).isNull()).count()
@@ -59,9 +57,6 @@ else:
     for i in range(len(columns_with_missing)):
         print(f"   - {columns_with_missing[i]}: {missing_counts[i]} missing")
 
-# COMMAND ----------
-
-
 # STEP 1: SEPERATE MAJORITY AUR MINORITY CLASSES
 
 # Healthy companies
@@ -74,14 +69,14 @@ minority_df = df.filter(df['Bankrupt?'] == 1)
 majority_count = majority_df.count()
 minority_count = minority_df.count()
 
-print("="*50)
+
 print("CLASS DISTRIBUTION")
-print("="*50)
+
 print(f"Healthy companies (0): {majority_count:,}")
 print(f"Bankrupt companies (1): {minority_count:,}")
 print(f"Imbalance Ratio: {majority_count / minority_count:.2f}:1")
 
-# COMMAND ----------
+
 
 
 # STEP 2: MINORITY CLASS OVERSAMPLE
@@ -89,32 +84,29 @@ print(f"Imbalance Ratio: {majority_count / minority_count:.2f}:1")
 oversample_factor = 3.0 
 
 minority_oversampled = minority_df.sample(withReplacement=True, fraction=oversample_factor, seed=42)
-
-# Ab kitni bankrupt companies hain?
+# now how many bankrupt companies after oversampling
 new_minority_count = minority_oversampled.count()
-print("\n" + "="*50)
+
 print("OVERSAMPLING")
-print("="*50)
+
 print(f"count of bankrupt companies before: {minority_count:,}")
 print(f"bankrupt companies now: {new_minority_count:,}")
 
-# COMMAND ----------
-
 
 # STEP 3: MAJORITY CLASS UNDERSAMPLE
-# Healthy companies sampled to bankrupt (bankrupt ke barabar)
+# Healthy companies sampled to bankrupt (equivalent to bankrupt count)
 sample_fraction = new_minority_count / majority_count
 
 majority_sampled = majority_df.sample(withReplacement=False, fraction=sample_fraction, seed=42)
 
 new_majority_count = majority_sampled.count()
-print("\n" + "="*50)
+
 print("UNDERSAMPLING")
-print("="*50)
+
 print(f"count of healthy companies before: {majority_count:,}")
 print(f"healthy companies now: {new_majority_count:,}")
 
-# COMMAND ----------
+# COMMAND 
 
 # STEP 4: BALANCED DATASET
 # both groups merged
@@ -127,7 +119,7 @@ print(f"Total rows in balanced dataset: {df_balanced.count():,}")
 print("\nClass distribution:")
 display(df_balanced.groupBy('Bankrupt?').count())
 
-# COMMAND ----------
+
 
 # STEP 5: FEATURE COLUMNS LIST
 # 1. list of all columns except target column
@@ -146,7 +138,7 @@ print("\nfirst 5 feature names:")
 for i in range(5):
     print(f"   {i+1}. {feature_cols[i]}")
 
-# COMMAND ----------
+
 
 
 # BORUTA FEATURE SELECTION
@@ -202,7 +194,7 @@ for i, feat in enumerate(selected_features[:10]):
 if len(selected_features) > 10:
     print(f"   ... and {len(selected_features)-10} more")
 
-# COMMAND ----------
+# COMMAND 
 
 # XGBOOST MODEL — TRAIN + TEST 
 from pyspark.sql.functions import col
@@ -303,11 +295,7 @@ print(f"   Recall: {recall:.4f}")
 print(f"   F1-Score: {f1:.4f}")
 print(f"   Accuracy: {accuracy:.4f}")
 
-# COMMAND ----------
-
-# ==========================================
 # PROJECT 3: SAVE PYSPARK MODEL (MLFLOW)
-# ==========================================
 
 import mlflow
 import mlflow.spark
@@ -328,9 +316,8 @@ mlflow.spark.save_model(
 
 print(f"✅ Model saved at: {model_path}")
 
-# 4. Check karein ki file save hui hai
+# 4. Check if the file is aved or not
 print("\n📁 Files in model folder:")
 display(dbutils.fs.ls(model_path))
 
-# COMMAND ----------
 
