@@ -1,4 +1,5 @@
-CREDIT CARD FRAUD DETECTION — AZURE ML, PYTHON
+**CREDIT CARD FRAUD DETECTION — AZURE ML, PYTHON**
+(DATSET = https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 **OVERVIEW**
 •	The project detects fraudulent credit card transactions using a **Random Forest model**. The dataset is downloaded from Kaggle containing 284,807 anonymous transactions made by European cardholders in September 2013. 
 •	And it was found that only 0.17% of transactions are fraudulent making the dataset highly imbalanced.

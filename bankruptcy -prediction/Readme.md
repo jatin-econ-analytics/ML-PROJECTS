@@ -1,4 +1,5 @@
-Corporate Bankruptcy Prediction —  using Boruta & XGBoost
+**Corporate Bankruptcy Prediction —  using Boruta & XGBoost**
+(DATASET = https://www.kaggle.com/datasets/fedesoriano/company-bankruptcy-prediction)
 ________________________________________
 **OVERVIEW**
 •This project predicts corporate bankruptcy using the Taiwan Bankruptcy dataset. The dataset contains 6819 companies with 95 financial ratios. 
